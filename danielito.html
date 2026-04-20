@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorpresa</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    #contenedor {
+      text-align: center;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4b5c;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #mensaje {
+      display: none;
+      font-size: 32px;
+      margin-top: 20px;
+      animation: aparecer 0.5s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* EXPLOSIÓN MEJORADA */
+    #explosion {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, yellow, orange, red);
+      border-radius: 50%;
+      opacity: 1;
+    }
+
+    .flash {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, white, yellow, orange, transparent);
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .boom .flash {
+      animation: flashAnim 0.3s ease-out forwards;
+    }
+
+    @keyframes flashAnim {
+      0% { opacity: 1; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(10px, -10px); }
+      50% { transform: translate(-10px, 10px); }
+      75% { transform: translate(10px, 10px); }
+      100% { transform: translate(0, 0); }
+    }
+  </style>
+</head>
+<body>
+
+<div id="contenedor">
+  <button id="btn">Haz click aquí</button>
+  <div id="mensaje">DANIEL ES EL MAS MANCO Y GAY DE LOL</div>
+</div>
+
+<div id="explosion">
+  <div class="flash"></div>
+</div>
+
+<audio id="miau" src="https://www.soundjay.com/cat/cat-meow-2.mp3"></audio>
+
+<script>
+  const boton = document.getElementById("btn");
+  const mensaje = document.getElementById("mensaje");
+  const explosion = document.getElementById("explosion");
+  const sonido = document.getElementById("miau");
+
+  boton.addEventListener("click", () => {
+    boton.style.display = "none";
+
+    explosion.style.left = "50%";
+    explosion.style.top = "50%";
+    explosion.style.transform = "translate(-50%, -50%)";
+    explosion.classList.add("boom");
+
+    document.body.classList.add("shake");
+
+    // partículas
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement("div");
+      p.classList.add("particle");
+
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = Math.random() * 200 + 50;
+
+      p.style.left = "50%";
+      p.style.top = "50%";
+
+      explosion.appendChild(p);
+
+      p.animate([
+        { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+        { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px) scale(0.5)`, opacity: 0 }
+      ], {
+        duration: 700,
+        easing: "ease-out"
+      });
+    }
+
+    sonido.play();
+
+    setTimeout(() => {
+      mensaje.style.display = "block";
+    }, 700);
+  });
+</script>
+
+</body>
+</html>
